@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Смартфон Apple iPhone 18 Pro 1TB – SmartSpace</title>
-    <meta name="description" content="Детальні характеристики, опис та модифікації флагманського смартфона Apple iPhone 18 Pro 1TB.">
+    <meta name="description" content="Детальні характеристики, опис, модифікації та форма відгуку для смартфона Apple iPhone 18 Pro 1TB.">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
@@ -25,7 +25,7 @@
             </ul>
         </nav>
 
-        <form id="search-form" class="search-form" action="index.html">
+        <form id="search-form" class="search-form" action="index.html" method="get">
             <label for="search-input">Пошук пристрою:</label>
             <input type="search" id="search-input" class="search-input" name="q" placeholder="Пошук...">
             <button type="submit" class="btn btn-search">Знайти</button>
@@ -53,6 +53,7 @@
                 <li><a href="#specs">Основні характеристики</a></li>
                 <li><a href="#description">Детальний опис</a></li>
                 <li><a href="#modifications">Порівняння модифікацій</a></li>
+                <li><a href="#review">Відгук та консультація</a></li>
             </ul>
         </nav>
 
@@ -161,6 +162,69 @@
             </table>
         </section>
 
+        <hr>
+
+        <section id="review" aria-labelledby="review-title">
+            <h2 id="review-title">Відгук</h2>
+            <p>Поділіться враженнями про Apple iPhone 18 Pro або залиште контакти для консультації щодо пристрою. Форма надсилається методом GET, тож передані дані відображаються в адресному рядку.</p>
+
+            <form id="review-form" action="details.html" method="get">
+                <p>
+                    <label for="review-name">Ім'я</label>
+                    <input id="review-name" name="authorName" type="text" autocomplete="name" required minlength="2" maxlength="80">
+                </p>
+
+                <p>
+                    <label for="review-email">Електронна пошта</label>
+                    <input id="review-email" name="email" type="email" autocomplete="email" required>
+                </p>
+
+                <p>
+                    <label for="review-phone">Телефон для консультації</label>
+                    <input id="review-phone" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" aria-describedby="review-phone-hint">
+                </p>
+                <p id="review-phone-hint">Необов'язково. Залиште номер, якщо бажаєте отримати дзвінок консультанта. Формат: +380 і 9 цифр, наприклад +380501234567.</p>
+
+                <p>
+                    <label for="review-call-time">Зручний час дзвінка</label>
+                    <input id="review-call-time" name="callTime" type="text" list="call-time-options" maxlength="50" aria-describedby="review-call-time-hint">
+                    <datalist id="call-time-options">
+                        <option value="Будні, 09:00–12:00"></option>
+                        <option value="Будні, 12:00–15:00"></option>
+                        <option value="Будні, 15:00–18:00"></option>
+                        <option value="Вихідні, 10:00–14:00"></option>
+                    </datalist>
+                </p>
+                <p id="review-call-time-hint">Необов'язково. Оберіть інтервал зі списку або введіть власний зручний час для консультації.</p>
+
+                <fieldset>
+                    <legend>Оцінка</legend>
+                    <p><label><input type="radio" name="rating" value="1" required> 1</label></p>
+                    <p><label><input type="radio" name="rating" value="2"> 2</label></p>
+                    <p><label><input type="radio" name="rating" value="3"> 3</label></p>
+                    <p><label><input type="radio" name="rating" value="4"> 4</label></p>
+                    <p><label><input type="radio" name="rating" value="5"> 5</label></p>
+                </fieldset>
+
+                <p>
+                    <label for="review-comment">Коментар або запитання</label>
+                    <textarea id="review-comment" name="comment" rows="4" cols="45" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+                </p>
+                <p id="review-comment-hint">Необов'язково. Якщо залишаєте коментар, напишіть від 10 до 500 символів.</p>
+
+                <p>
+                    <label>
+                        <input id="review-consent" name="consent" type="checkbox" value="yes" required>
+                        Погоджуюся з правилами публікації відгуку
+                    </label>
+                </p>
+
+                <p>
+                    <button type="submit">Надіслати відгук</button>
+                </p>
+            </form>
+        </section>
+
         <p><a href="index.html">← Повернутися до каталогу гаджетів</a></p>
 
     </main>
@@ -168,6 +232,13 @@
     <hr>
         
     <footer class="site-footer">
+        <nav aria-label="Навігація у підвалі">
+            <ul>
+                <li><a href="index.html">Каталог</a></li>
+                <li><a href="about.html">Про проєкт</a></li>
+                <li><a href="admin.html">Адміністрування</a></li>
+            </ul>
+        </nav>
         <p>Email для зв'язку: <a href="mailto:info@smartspace.ua">info@smartspace.ua</a></p>
         <p><small>&copy; 2026 SmartSpace. Розроблено: студент Нестеренко Олександр.</small></p>
     </footer>
