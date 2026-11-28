@@ -6,51 +6,52 @@
     <title>Адміністрування каталогу – SmartSpace</title>
     <meta name="description" content="Навчальна сторінка адміністрування каталогу техніки SmartSpace: перегляд позицій та додавання нових пристроїв.">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
     <header id="top-header" class="site-header">
-        <p>
-            <a href="index.html">
-                <img src="images/logo.jpg" alt="Логотип SmartSpace" width="40" height="40">
+        <p class="site-header__brand">
+            <a class="site-header__brand-link" href="index.html">
+                <img class="site-header__logo" src="images/logo.jpg" alt="Логотип SmartSpace" width="40" height="40">
                 <strong>SmartSpace</strong>
             </a>
         </p>
-        
-        <nav aria-label="Основна навігація" class="main-nav">
-            <ul class="nav-list">
-                <li class="nav-item"><a href="index.html">Каталог</a></li>
-                <li class="nav-item"><a href="about.html">Про проєкт</a></li>
-                <li class="nav-item"><a href="index.html#contacts">Контакти</a></li>
+
+        <nav aria-label="Основна навігація" class="site-nav">
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Контакти</a></li>
             </ul>
         </nav>
 
         <form id="search-form" class="search-form" action="index.html" method="get">
-            <label for="search-input">Пошук пристрою:</label>
-            <input type="search" id="search-input" class="search-input" name="q" placeholder="Пошук...">
-            <button type="submit" class="btn btn-search">Знайти</button>
+            <label class="search-form__label" for="search-input">Пошук пристрою:</label>
+            <input type="search" id="search-input" class="search-form__input" name="q" placeholder="Пошук...">
+            <button type="submit" class="button button--primary">Знайти</button>
         </form>
     </header>
 
     <hr>
 
-    <main class="main-content">
+    <main class="page-main">
         <h1 class="page-title">Адміністрування каталогу SmartSpace</h1>
-        <p>Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Розміщення посилання в підвалі та перевірка полів у браузері не захищають дані: у реальному застосунку контроль доступу та остаточна валідація завжди виконуються на сервері.</p>
+        <p class="u-measure u-muted">Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Розміщення посилання в підвалі та перевірка полів у браузері не захищають дані: у реальному застосунку контроль доступу та остаточна валідація завжди виконуються на сервері.</p>
 
         <hr>
 
-        <section id="admin-catalog" aria-labelledby="admin-catalog-title">
+        <section id="admin-catalog" class="content-section" aria-labelledby="admin-catalog-title">
             <h2 id="admin-catalog-title">Позиції каталогу</h2>
-            <p>На цьому етапі кожне посилання «Редагувати» відкриває навчальну форму редагування, заповнену даними флагманського смартфона.</p>
+            <p class="u-measure u-muted">На цьому етапі кожне посилання «Редагувати» відкриває навчальну форму редагування, заповнену даними флагманського смартфона.</p>
 
             <table class="data-table">
-                <caption>Перелік пристроїв у каталозі SmartSpace</caption>
+                <caption class="data-table__caption">Перелік пристроїв у каталозі SmartSpace</caption>
                 <thead>
                     <tr>
                         <th scope="col">Назва</th>
                         <th scope="col">Категорія</th>
-                        <th scope="col">Ціна, ₴</th>
+                        <th scope="col" class="data-table__cell--num">Ціна, ₴</th>
                         <th scope="col">Наявність</th>
                         <th scope="col">Дії</th>
                     </tr>
@@ -59,42 +60,42 @@
                     <tr>
                         <th scope="row">Смартфон Apple iPhone 18 Pro 1TB</th>
                         <td>Смартфон</td>
-                        <td><data value="117999">117 999</data></td>
+                        <td class="data-table__cell--num"><data value="117999">117 999</data></td>
                         <td>Є в наявності</td>
                         <td><a href="admin-edit.html">Редагувати Смартфон Apple iPhone 18 Pro 1TB</a></td>
                     </tr>
                     <tr>
                         <th scope="row">Ноутбук Lenovo Legion Pro 5 16ARX8</th>
                         <td>Ноутбук</td>
-                        <td><data value="94500">94 500</data></td>
+                        <td class="data-table__cell--num"><data value="94500">94 500</data></td>
                         <td>Очікується</td>
                         <td><a href="admin-edit.html">Редагувати Ноутбук Lenovo Legion Pro 5 16ARX8</a></td>
                     </tr>
                     <tr>
                         <th scope="row">Бездротові навушники JBL Tune 770NC Black</th>
                         <td>Навушники</td>
-                        <td><data value="3999">3 999</data></td>
+                        <td class="data-table__cell--num"><data value="3999">3 999</data></td>
                         <td>Є в наявності</td>
                         <td><a href="admin-edit.html">Редагувати Бездротові навушники JBL Tune 770NC Black</a></td>
                     </tr>
                     <tr>
                         <th scope="row">Смарт-годинник Apple Watch Ultra 3 Black Titanium</th>
                         <td>Годинник</td>
-                        <td><data value="26900">26 900</data></td>
+                        <td class="data-table__cell--num"><data value="26900">26 900</data></td>
                         <td>Є в наявності</td>
                         <td><a href="admin-edit.html">Редагувати Смарт-годинник Apple Watch Ultra 3 Black Titanium</a></td>
                     </tr>
                     <tr>
                         <th scope="row">Планшет Samsung Galaxy Tab S11 5G 12/256GB Gray</th>
                         <td>Планшет</td>
-                        <td><data value="52999">52 999</data></td>
+                        <td class="data-table__cell--num"><data value="52999">52 999</data></td>
                         <td>Є в наявності</td>
                         <td><a href="admin-edit.html">Редагувати Планшет Samsung Galaxy Tab S11 5G 12/256GB Gray</a></td>
                     </tr>
                     <tr>
                         <th scope="row">Електронна книга Kindle Paperwhite</th>
                         <td>Електронна книга</td>
-                        <td><data value="11999">11 999</data></td>
+                        <td class="data-table__cell--num"><data value="11999">11 999</data></td>
                         <td>Очікується</td>
                         <td><a href="admin-edit.html">Редагувати Електронна книга Kindle Paperwhite</a></td>
                     </tr>
@@ -104,28 +105,28 @@
 
         <hr>
 
-        <section id="add-item" aria-labelledby="add-item-title">
+        <section id="add-item" class="content-section" aria-labelledby="add-item-title">
             <h2 id="add-item-title">Додати пристрій</h2>
 
-            <form id="item-form" action="admin.html" method="get">
-                <fieldset>
-                    <legend>Основні дані</legend>
+            <form id="item-form" class="form" action="admin.html" method="get">
+                <fieldset class="form__fieldset">
+                    <legend class="form__legend">Основні дані</legend>
 
-                    <p>
-                        <label for="item-title">Назва пристрою</label>
-                        <input id="item-title" name="title" type="text" required minlength="3" maxlength="100" aria-describedby="item-title-hint">
+                    <p class="form__row">
+                        <label class="form__label" for="item-title">Назва пристрою</label>
+                        <input id="item-title" class="form__control" name="title" type="text" required minlength="3" maxlength="100" aria-describedby="item-title-hint">
                     </p>
-                    <p id="item-title-hint">Повна назва пристрою від 3 до 100 символів.</p>
+                    <p id="item-title-hint" class="form__hint">Повна назва пристрою від 3 до 100 символів.</p>
 
-                    <p>
-                        <label for="item-model">Код моделі (артикул)</label>
-                        <input id="item-model" name="model" type="text" required pattern="[A-Z]{2,3}-[A-Z0-9]{3,6}" aria-describedby="item-model-hint">
+                    <p class="form__row">
+                        <label class="form__label" for="item-model">Код моделі (артикул)</label>
+                        <input id="item-model" class="form__control" name="model" type="text" required pattern="[A-Z]{2,3}-[A-Z0-9]{3,6}" aria-describedby="item-model-hint">
                     </p>
-                    <p id="item-model-hint">Формат: 2–3 великі латинські літери, дефіс і 3–6 латинських літер або цифр, наприклад AP-18PRO або LN-516AR.</p>
+                    <p id="item-model-hint" class="form__hint">Формат: 2–3 великі латинські літери, дефіс і 3–6 латинських літер або цифр, наприклад AP-18PRO або LN-516AR.</p>
 
-                    <p>
-                        <label for="item-category">Категорія</label>
-                        <select id="item-category" name="category" required>
+                    <p class="form__row">
+                        <label class="form__label" for="item-category">Категорія</label>
+                        <select id="item-category" class="form__control" name="category" required>
                             <option value="">Оберіть категорію</option>
                             <option value="smartphone">Смартфони</option>
                             <option value="laptop">Ноутбуки</option>
@@ -136,51 +137,51 @@
                         </select>
                     </p>
 
-                    <p>
-                        <label for="item-price">Ціна, ₴</label>
-                        <input id="item-price" name="price" type="number" required min="1" max="500000" step="0.01" inputmode="decimal" aria-describedby="item-price-hint">
+                    <p class="form__row">
+                        <label class="form__label" for="item-price">Ціна, ₴</label>
+                        <input id="item-price" class="form__control" name="price" type="number" required min="1" max="500000" step="0.01" inputmode="decimal" aria-describedby="item-price-hint">
                     </p>
-                    <p id="item-price-hint">Число від 1 до 500 000 ₴, допускається до двох знаків після коми.</p>
+                    <p id="item-price-hint" class="form__hint">Число від 1 до 500 000 ₴, допускається до двох знаків після коми.</p>
 
-                    <p>
-                        <label for="item-release-date">Дата випуску</label>
-                        <input id="item-release-date" name="releaseDate" type="date" required min="2020-01-01" max="2027-12-31" aria-describedby="item-release-date-hint">
+                    <p class="form__row">
+                        <label class="form__label" for="item-release-date">Дата випуску</label>
+                        <input id="item-release-date" class="form__control" name="releaseDate" type="date" required min="2020-01-01" max="2027-12-31" aria-describedby="item-release-date-hint">
                     </p>
-                    <p id="item-release-date-hint">Дата виходу моделі в межах від 2020-01-01 до 2027-12-31.</p>
+                    <p id="item-release-date-hint" class="form__hint">Дата виходу моделі в межах від 2020-01-01 до 2027-12-31.</p>
                 </fieldset>
 
-                <fieldset>
-                    <legend>Опис, характеристики та наявність</legend>
+                <fieldset class="form__fieldset">
+                    <legend class="form__legend">Опис, характеристики та наявність</legend>
 
-                    <p>
-                        <label for="item-image">Зображення пристрою</label>
-                        <input id="item-image" name="image" type="file" accept="image/jpeg,image/webp,image/png" aria-describedby="item-image-hint">
+                    <p class="form__row">
+                        <label class="form__label" for="item-image">Зображення пристрою</label>
+                        <input id="item-image" class="form__control" name="image" type="file" accept="image/jpeg,image/webp,image/png" aria-describedby="item-image-hint">
                     </p>
-                    <p id="item-image-hint">Файл у форматі JPEG, WebP або PNG. Поле необов'язкове.</p>
+                    <p id="item-image-hint" class="form__hint">Файл у форматі JPEG, WebP або PNG. Поле необов'язкове.</p>
 
-                    <p>
-                        <label for="item-specs">Ключові характеристики</label>
-                        <input id="item-specs" name="specs" type="text" required minlength="10" maxlength="250" aria-describedby="item-specs-hint">
+                    <p class="form__row">
+                        <label class="form__label" for="item-specs">Ключові характеристики</label>
+                        <input id="item-specs" class="form__control" name="specs" type="text" required minlength="10" maxlength="250" aria-describedby="item-specs-hint">
                     </p>
-                    <p id="item-specs-hint">Стислий перелік основних параметрів через кому (від 10 до 250 символів).</p>
+                    <p id="item-specs-hint" class="form__hint">Стислий перелік основних параметрів через кому (від 10 до 250 символів).</p>
 
-                    <p>
-                        <label for="item-description">Опис</label>
-                        <textarea id="item-description" name="description" rows="4" cols="45" required minlength="15" maxlength="500" aria-describedby="item-description-hint"></textarea>
+                    <p class="form__row">
+                        <label class="form__label" for="item-description">Опис</label>
+                        <textarea id="item-description" class="form__control" name="description" rows="4" cols="45" required minlength="15" maxlength="500" aria-describedby="item-description-hint"></textarea>
                     </p>
-                    <p id="item-description-hint">Короткий опис пристрою для картки каталогу (від 15 до 500 символів).</p>
+                    <p id="item-description-hint" class="form__hint">Короткий опис пристрою для картки каталогу (від 15 до 500 символів).</p>
 
-                    <p>
-                        <label>
-                            <input id="item-in-stock" name="inStock" type="checkbox" value="true">
+                    <p class="form__row">
+                        <label class="form__choice">
+                            <input id="item-in-stock" class="form__checkbox" name="inStock" type="checkbox" value="true">
                             Є в наявності
                         </label>
                     </p>
                 </fieldset>
 
-                <p>
-                    <button type="submit">Додати</button>
-                    <button type="reset">Очистити</button>
+                <p class="form__actions">
+                    <button type="submit" class="button button--primary">Додати</button>
+                    <button type="reset" class="button button--secondary">Очистити</button>
                 </p>
             </form>
         </section>
@@ -189,15 +190,15 @@
     <hr>
 
     <footer class="site-footer">
-        <nav aria-label="Навігація у підвалі">
-            <ul>
-                <li><a href="index.html">Каталог</a></li>
-                <li><a href="about.html">Про проєкт</a></li>
-                <li><a href="admin.html" aria-current="page">Адміністрування</a></li>
+        <nav class="footer-nav" aria-label="Навігація у підвалі">
+            <ul class="footer-nav__list">
+                <li class="footer-nav__item"><a class="footer-nav__link" href="index.html">Каталог</a></li>
+                <li class="footer-nav__item"><a class="footer-nav__link" href="about.html">Про проєкт</a></li>
+                <li class="footer-nav__item"><a class="footer-nav__link" href="admin.html" aria-current="page">Адміністрування</a></li>
             </ul>
         </nav>
-        <p>Email для зв'язку: <a href="mailto:info@smartspace.ua">info@smartspace.ua</a></p>
-        <p><small>&copy; 2026 SmartSpace. Розроблено: студент Нестеренко Олександр.</small></p>
+        <p class="site-footer__meta">Email для зв'язку: <a href="mailto:info@smartspace.ua">info@smartspace.ua</a></p>
+        <p class="site-footer__meta"><small>&copy; 2026 SmartSpace. Розроблено: студент Нестеренко Олександр.</small></p>
     </footer>
 
 </body>
