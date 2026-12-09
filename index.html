@@ -26,6 +26,8 @@
             </ul>
         </nav>
 
+        <p class="site-header__favorites" aria-live="polite" data-favorites-counter>У вибраному 0 пристроїв</p>
+
         <form id="search-form" class="search-form" action="index.html" method="get">
             <label class="search-form__label" for="search-input">Пошук пристрою:</label>
             <input type="search" id="search-input" class="search-form__input" name="q" placeholder="Пошук...">
@@ -120,157 +122,37 @@
         <section id="catalog-list" class="catalog" aria-labelledby="catalog-title">
             <h2 id="catalog-title">Асортимент SmartSpace</h2>
 
-            <ul class="catalog__list">
-                <li class="catalog__item">
-                    <article class="card">
-                        <h3 class="card__title"><a class="card__link" href="details.html">Смартфон Apple iPhone 18 Pro 1TB</a></h3>
-                        <img class="card__image"
-                             src="images/iphone18_small.jpg"
-                             srcset="images/iphone18_small.jpg 400w, images/iphone18_large.jpg 800w"
-                             sizes="(max-width: 600px) 100vw, 25vw"
-                             alt="Смартфон iPhone 18 Pro у новому корпусі"
-                             title="Apple iPhone 18 Pro"
-                             fetchpriority="high">
-                        <p class="card__specs"><strong>Ключові характеристики:</strong> чип A20 Pro, OLED-дисплей без вирізів, 12GB RAM, 1TB пам'яті.</p>
-                        <p class="card__desc"><strong>Опис:</strong> Найтехнологічніший флагман Apple з революційною камерою та розширеним штучним інтелектом.</p>
-                        <div class="card__footer">
-                            <div class="card__meta">
-                                <p class="card__category" data-category="smartphone">Смартфон</p>
-                                <p class="card__status" data-in-stock="true">В наявності</p>
-                            </div>
-                            <div class="card__bottom">
-                                <p class="card__price"><data class="card__price-value" value="117999">117 999 ₴</data></p>
-                                <p class="card__year"><time datetime="2026-09-15">2026</time></p>
-                            </div>
-                        </div>
-                    </article>
-                </li>
+            <noscript>
+                <p class="catalog__empty">Для відображення каталогу пристроїв увімкніть JavaScript у браузері.</p>
+            </noscript>
 
-                <li class="catalog__item">
-                    <article class="card">
-                        <h3 class="card__title"><a class="card__link" href="details.html">Ноутбук Lenovo Legion Pro 5 16ARX8</a></h3>
-                        <img class="card__image"
-                             src="images/lenovo_small.jpg"
-                             srcset="images/lenovo_small.jpg 400w, images/lenovo_large.jpg 800w"
-                             sizes="(max-width: 600px) 100vw, 25vw"
-                             alt="Ігровий ноутбук Lenovo Legion Pro 5"
-                             title="Lenovo Legion Pro 5"
-                             loading="lazy">
-                        <p class="card__specs"><strong>Ключові характеристики:</strong> AMD Ryzen 7 7745HX, RTX 4070, 32GB DDR5, 1TB SSD, екран 16" 240Hz.</p>
-                        <p class="card__desc"><strong>Опис:</strong> Потужний ігровий ноутбук з передовою системою охолодження Coldfront 5.0.</p>
-                        <div class="card__footer">
-                            <div class="card__meta">
-                                <p class="card__category" data-category="laptop">Ноутбук</p>
-                                <p class="card__status" data-in-stock="false">Очікується</p>
-                            </div>
-                            <div class="card__bottom">
-                                <p class="card__price"><data class="card__price-value" value="94500">94 500 ₴</data></p>
-                                <p class="card__year"><time datetime="2025-04-10">2025</time></p>
-                            </div>
-                        </div>
-                    </article>
-                </li>
+            <ul id="catalog-items" class="catalog__list"></ul>
 
+            <template id="card-template">
                 <li class="catalog__item">
                     <article class="card">
-                        <h3 class="card__title"><a class="card__link" href="details.html">Бездротові навушники JBL Tune 770NC Black</a></h3>
-                        <img class="card__image"
-                             src="images/jbl_small.jpg"
-                             srcset="images/jbl_small.jpg 400w, images/jbl_large.jpg 800w"
-                             sizes="(max-width: 600px) 100vw, 25vw"
-                             alt="Чорні навушники JBL Tune 770NC"
-                             title="JBL Tune 770NC Black"
-                             loading="lazy">
-                        <p class="card__specs"><strong>Ключові характеристики:</strong> Bluetooth 5.3, активне шумозаглушення (ANC), до 70 годин роботи.</p>
-                        <p class="card__desc"><strong>Опис:</strong> Зручні повнорозмірні навушники з глибоким фірмовим звучанням JBL Pure Bass.</p>
+                        <h3 class="card__title"><a class="card__link" href="details.html"></a></h3>
+                        <img class="card__image" src="images/logo.jpg" alt="" width="400" height="400" loading="lazy">
+                        <p class="card__specs"><strong>Ключові характеристики:</strong> <span class="card__specs-text"></span></p>
+                        <p class="card__desc" hidden><strong>Опис:</strong> <span class="card__desc-text"></span></p>
                         <div class="card__footer">
                             <div class="card__meta">
-                                <p class="card__category" data-category="audio">Навушники</p>
-                                <p class="card__status" data-in-stock="true">В наявності</p>
+                                <p class="card__category"></p>
+                                <p class="card__status"></p>
                             </div>
                             <div class="card__bottom">
-                                <p class="card__price"><data class="card__price-value" value="3999">3 999 ₴</data></p>
-                                <p class="card__year"><time datetime="2024-03-20">2024</time></p>
+                                <p class="card__price"><data class="card__price-value" value="0"></data></p>
+                                <p class="card__year"><time class="card__date"></time></p>
+                            </div>
+                            <div class="card__actions">
+                                <button type="button" class="card__action-btn" data-action="favorite" aria-pressed="false">У вибране</button>
+                                <button type="button" class="card__action-btn" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+                                <a class="card__details-link" href="details.html">Детальніше</a>
                             </div>
                         </div>
                     </article>
                 </li>
-
-                <li class="catalog__item">
-                    <article class="card">
-                        <h3 class="card__title"><a class="card__link" href="details.html">Смарт-годинник Apple Watch Ultra 3 Black Titanium</a></h3>
-                        <img class="card__image"
-                             src="images/watch_ultra_small.jpg"
-                             srcset="images/watch_ultra_small.jpg 400w, images/watch_ultra_large.jpg 800w"
-                             sizes="(max-width: 600px) 100vw, 25vw"
-                             alt="Годинник Apple Watch Ultra 3 у чорному титані"
-                             title="Apple Watch Ultra 3 Black Titanium"
-                             loading="lazy">
-                        <p class="card__specs"><strong>Ключові характеристики:</strong> Чорний титановий корпус, екран 3000 ніт, двочастотний GPS.</p>
-                        <p class="card__desc"><strong>Опис:</strong> Смарт-годинник для екстремалів із розширеною автономністю та міцним корпусом.</p>
-                        <div class="card__footer">
-                            <div class="card__meta">
-                                <p class="card__category" data-category="watch">Годинник</p>
-                                <p class="card__status" data-in-stock="true">В наявності</p>
-                            </div>
-                            <div class="card__bottom">
-                                <p class="card__price"><data class="card__price-value" value="26900">26 900 ₴</data></p>
-                                <p class="card__year"><time datetime="2026-09-15">2026</time></p>
-                            </div>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="catalog__item">
-                    <article class="card">
-                        <h3 class="card__title"><a class="card__link" href="details.html">Планшет Samsung Galaxy Tab S11 5G 12/256GB Gray</a></h3>
-                        <img class="card__image"
-                             src="images/tab_s11_small.jpg"
-                             srcset="images/tab_s11_small.jpg 400w, images/tab_s11_large.jpg 800w"
-                             sizes="(max-width: 600px) 100vw, 25vw"
-                             alt="Планшет Samsung Galaxy Tab S11 5G Gray"
-                             title="Samsung Galaxy Tab S11 5G"
-                             loading="lazy">
-                        <p class="card__specs"><strong>Ключові характеристики:</strong> Підтримка 5G, 12GB RAM, 256GB пам'яті, стилус S Pen, Dynamic AMOLED 2X.</p>
-                        <p class="card__desc"><strong>Опис:</strong> Преміальний планшет для роботи та творчості.</p>
-                        <div class="card__footer">
-                            <div class="card__meta">
-                                <p class="card__category" data-category="tablet">Планшет</p>
-                                <p class="card__status" data-in-stock="true">В наявності</p>
-                            </div>
-                            <div class="card__bottom">
-                                <p class="card__price"><data class="card__price-value" value="52999">52 999 ₴</data></p>
-                                <p class="card__year"><time datetime="2026-02-05">2026</time></p>
-                            </div>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="catalog__item">
-                    <article class="card">
-                        <h3 class="card__title"><a class="card__link" href="details.html">Електронна книга Kindle Paperwhite</a></h3>
-                        <img class="card__image"
-                             src="images/kindle_small.jpg"
-                             srcset="images/kindle_small.jpg 400w, images/kindle_large.jpg 800w"
-                             sizes="(max-width: 600px) 100vw, 25vw"
-                             alt="Читалка Kindle Paperwhite на світлому фоні"
-                             title="Amazon Kindle Paperwhite"
-                             loading="lazy">
-                        <p class="card__specs"><strong>Ключові характеристики:</strong> 6.8" E-Ink, підсвічування з регулюванням температури.</p>
-                        <p class="card__desc"><strong>Опис:</strong> Компактна електронна книга з екраном, що не шкодить очам, та тижнями автономної роботи.</p>
-                        <div class="card__footer">
-                            <div class="card__meta">
-                                <p class="card__category" data-category="ereader">Електронна книга</p>
-                                <p class="card__status" data-in-stock="false">Очікується</p>
-                            </div>
-                            <div class="card__bottom">
-                                <p class="card__price"><data class="card__price-value" value="11999">11 999 ₴</data></p>
-                                <p class="card__year"><time datetime="2021-10-27">2021</time></p>
-                            </div>
-                        </div>
-                    </article>
-                </li>
-            </ul>
+            </template>
         </section>
 
         <hr>
@@ -304,5 +186,6 @@
         <p class="site-footer__meta"><small>&copy; 2026 SmartSpace. Розроблено: студент Нестеренко Олександр.</small></p>
     </footer>
 
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
