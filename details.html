@@ -35,7 +35,7 @@
 
     <hr>
 
-    <main class="page-main">
+    <main class="page-main page-main--details">
 
         <nav aria-label="Хлібні крихти" class="breadcrumbs">
             <ol class="breadcrumbs__list">
@@ -190,33 +190,41 @@
             <p class="u-measure u-muted">Поділіться враженнями про Apple iPhone 18 Pro або залиште контакти для консультації щодо пристрою. Форма надсилається методом GET, тож передані дані відображаються в адресному рядку.</p>
 
             <form id="review-form" class="form" action="details.html" method="get">
-                <p class="form__row">
-                    <label class="form__label" for="review-name">Ім'я</label>
-                    <input id="review-name" class="form__control" name="authorName" type="text" autocomplete="name" required minlength="2" maxlength="80">
-                </p>
+                <div class="form__field">
+                    <p class="form__row">
+                        <label class="form__label" for="review-name">Ім'я</label>
+                        <input id="review-name" class="form__control" name="authorName" type="text" autocomplete="name" required minlength="2" maxlength="80">
+                    </p>
+                </div>
 
-                <p class="form__row">
-                    <label class="form__label" for="review-email">Електронна пошта</label>
-                    <input id="review-email" class="form__control" name="email" type="email" autocomplete="email" required>
-                </p>
+                <div class="form__field">
+                    <p class="form__row">
+                        <label class="form__label" for="review-email">Електронна пошта</label>
+                        <input id="review-email" class="form__control" name="email" type="email" autocomplete="email" required>
+                    </p>
+                </div>
 
-                <p class="form__row">
-                    <label class="form__label" for="review-phone">Телефон для консультації</label>
-                    <input id="review-phone" class="form__control" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" aria-describedby="review-phone-hint">
-                </p>
-                <p id="review-phone-hint" class="form__hint">Необов'язково. Залиште номер, якщо бажаєте отримати дзвінок консультанта. Формат: +380 і 9 цифр, наприклад +380501234567.</p>
+                <div class="form__field">
+                    <p class="form__row">
+                        <label class="form__label" for="review-phone">Телефон для консультації</label>
+                        <input id="review-phone" class="form__control" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" aria-describedby="review-phone-hint">
+                    </p>
+                    <p id="review-phone-hint" class="form__hint">Необов'язково. Залиште номер, якщо бажаєте отримати дзвінок консультанта. Формат: +380 і 9 цифр, наприклад +380501234567.</p>
+                </div>
 
-                <p class="form__row">
-                    <label class="form__label" for="review-call-time">Зручний час дзвінка</label>
-                    <input id="review-call-time" class="form__control" name="callTime" type="text" list="call-time-options" maxlength="50" aria-describedby="review-call-time-hint">
-                    <datalist id="call-time-options">
-                        <option value="Будні, 09:00–12:00"></option>
-                        <option value="Будні, 12:00–15:00"></option>
-                        <option value="Будні, 15:00–18:00"></option>
-                        <option value="Вихідні, 10:00–14:00"></option>
-                    </datalist>
-                </p>
-                <p id="review-call-time-hint" class="form__hint">Необов'язково. Оберіть інтервал зі списку або введіть власний зручний час для консультації.</p>
+                <div class="form__field">
+                    <p class="form__row">
+                        <label class="form__label" for="review-call-time">Зручний час дзвінка</label>
+                        <input id="review-call-time" class="form__control" name="callTime" type="text" list="call-time-options" maxlength="50" aria-describedby="review-call-time-hint">
+                        <datalist id="call-time-options">
+                            <option value="Будні, 09:00–12:00"></option>
+                            <option value="Будні, 12:00–15:00"></option>
+                            <option value="Будні, 15:00–18:00"></option>
+                            <option value="Вихідні, 10:00–14:00"></option>
+                        </datalist>
+                    </p>
+                    <p id="review-call-time-hint" class="form__hint">Необов'язково. Оберіть інтервал зі списку або введіть власний зручний час для консультації.</p>
+                </div>
 
                 <fieldset class="form__fieldset">
                     <legend class="form__legend">Оцінка</legend>
@@ -229,18 +237,22 @@
                     </div>
                 </fieldset>
 
-                <p class="form__row">
-                    <label class="form__label" for="review-comment">Коментар або запитання</label>
-                    <textarea id="review-comment" class="form__control" name="comment" rows="4" cols="45" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
-                </p>
-                <p id="review-comment-hint" class="form__hint">Необов'язково. Якщо залишаєте коментар, напишіть від 10 до 500 символів.</p>
+                <div class="form__field form__field--full">
+                    <p class="form__row">
+                        <label class="form__label" for="review-comment">Коментар або запитання</label>
+                        <textarea id="review-comment" class="form__control" name="comment" rows="4" cols="45" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+                    </p>
+                    <p id="review-comment-hint" class="form__hint">Необов'язково. Якщо залишаєте коментар, напишіть від 10 до 500 символів.</p>
+                </div>
 
-                <p class="form__row">
-                    <label class="form__choice">
-                        <input id="review-consent" class="form__checkbox" name="consent" type="checkbox" value="yes" required>
-                        Погоджуюся з правилами публікації відгуку
-                    </label>
-                </p>
+                <div class="form__field form__field--full">
+                    <p class="form__row">
+                        <label class="form__choice">
+                            <input id="review-consent" class="form__checkbox" name="consent" type="checkbox" value="yes" required>
+                            Погоджуюся з правилами публікації відгуку
+                        </label>
+                    </p>
+                </div>
 
                 <p class="form__actions">
                     <button type="submit" class="button button--primary">Надіслати відгук</button>
