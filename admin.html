@@ -144,71 +144,89 @@
                 <fieldset class="form__fieldset">
                     <legend class="form__legend">Основні дані</legend>
 
-                    <p class="form__row">
-                        <label class="form__label" for="item-title">Назва пристрою</label>
-                        <input id="item-title" class="form__control" name="title" type="text" required minlength="3" maxlength="100" aria-describedby="item-title-hint">
-                    </p>
-                    <p id="item-title-hint" class="form__hint">Повна назва пристрою від 3 до 100 символів.</p>
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-title">Назва пристрою</label>
+                            <input id="item-title" class="form__control" name="title" type="text" required minlength="3" maxlength="100" aria-describedby="item-title-hint">
+                        </p>
+                        <p id="item-title-hint" class="form__hint">Повна назва пристрою від 3 до 100 символів.</p>
+                    </div>
 
-                    <p class="form__row">
-                        <label class="form__label" for="item-model">Код моделі (артикул)</label>
-                        <input id="item-model" class="form__control" name="model" type="text" required pattern="[A-Z]{2,3}-[A-Z0-9]{3,6}" aria-describedby="item-model-hint">
-                    </p>
-                    <p id="item-model-hint" class="form__hint">Формат: 2–3 великі латинські літери, дефіс і 3–6 латинських літер або цифр, наприклад AP-18PRO або LN-516AR.</p>
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-model">Код моделі (артикул)</label>
+                            <input id="item-model" class="form__control" name="model" type="text" required pattern="[A-Z]{2,3}-[A-Z0-9]{3,6}" aria-describedby="item-model-hint">
+                        </p>
+                        <p id="item-model-hint" class="form__hint">Формат: 2–3 великі латинські літери, дефіс і 3–6 латинських літер або цифр, наприклад AP-18PRO або LN-516AR.</p>
+                    </div>
 
-                    <p class="form__row">
-                        <label class="form__label" for="item-category">Категорія</label>
-                        <select id="item-category" class="form__control" name="category" required>
-                            <option value="">Оберіть категорію</option>
-                            <option value="smartphone">Смартфони</option>
-                            <option value="laptop">Ноутбуки</option>
-                            <option value="audio">Навушники</option>
-                            <option value="watch">Годинники</option>
-                            <option value="tablet">Планшети</option>
-                            <option value="ereader">Електронні книги</option>
-                        </select>
-                    </p>
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-category">Категорія</label>
+                            <select id="item-category" class="form__control" name="category" required>
+                                <option value="">Оберіть категорію</option>
+                                <option value="smartphone">Смартфони</option>
+                                <option value="laptop">Ноутбуки</option>
+                                <option value="audio">Навушники</option>
+                                <option value="watch">Годинники</option>
+                                <option value="tablet">Планшети</option>
+                                <option value="ereader">Електронні книги</option>
+                            </select>
+                        </p>
+                    </div>
 
-                    <p class="form__row">
-                        <label class="form__label" for="item-price">Ціна, ₴</label>
-                        <input id="item-price" class="form__control" name="price" type="number" required min="1" max="500000" step="0.01" inputmode="decimal" aria-describedby="item-price-hint">
-                    </p>
-                    <p id="item-price-hint" class="form__hint">Число від 1 до 500 000 ₴, допускається до двох знаків після коми.</p>
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-price">Ціна, ₴</label>
+                            <input id="item-price" class="form__control" name="price" type="number" required min="1" max="500000" step="0.01" inputmode="decimal" aria-describedby="item-price-hint">
+                        </p>
+                        <p id="item-price-hint" class="form__hint">Число від 1 до 500 000 ₴, допускається до двох знаків після коми.</p>
+                    </div>
 
-                    <p class="form__row">
-                        <label class="form__label" for="item-release-date">Дата випуску</label>
-                        <input id="item-release-date" class="form__control" name="releaseDate" type="date" required min="2020-01-01" max="2027-12-31" aria-describedby="item-release-date-hint">
-                    </p>
-                    <p id="item-release-date-hint" class="form__hint">Дата виходу моделі в межах від 2020-01-01 до 2027-12-31.</p>
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-release-date">Дата випуску</label>
+                            <input id="item-release-date" class="form__control" name="releaseDate" type="date" required min="2020-01-01" max="2027-12-31" aria-describedby="item-release-date-hint">
+                        </p>
+                        <p id="item-release-date-hint" class="form__hint">Дата виходу моделі в межах від 2020-01-01 до 2027-12-31.</p>
+                    </div>
                 </fieldset>
 
                 <fieldset class="form__fieldset">
                     <legend class="form__legend">Опис, характеристики та наявність</legend>
 
-                    <p class="form__row">
-                        <label class="form__label" for="item-image">Зображення пристрою</label>
-                        <input id="item-image" class="form__control" name="image" type="file" accept="image/jpeg,image/webp,image/png" aria-describedby="item-image-hint">
-                    </p>
-                    <p id="item-image-hint" class="form__hint">Файл у форматі JPEG, WebP або PNG. Поле необов'язкове.</p>
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-image">Зображення пристрою</label>
+                            <input id="item-image" class="form__control" name="image" type="file" accept="image/jpeg,image/webp,image/png" aria-describedby="item-image-hint">
+                        </p>
+                        <p id="item-image-hint" class="form__hint">Файл у форматі JPEG, WebP або PNG. Поле необов'язкове.</p>
+                    </div>
 
-                    <p class="form__row">
-                        <label class="form__label" for="item-specs">Ключові характеристики</label>
-                        <input id="item-specs" class="form__control" name="specs" type="text" required minlength="10" maxlength="250" aria-describedby="item-specs-hint">
-                    </p>
-                    <p id="item-specs-hint" class="form__hint">Стислий перелік основних параметрів через кому (від 10 до 250 символів).</p>
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-specs">Ключові характеристики</label>
+                            <input id="item-specs" class="form__control" name="specs" type="text" required minlength="10" maxlength="250" aria-describedby="item-specs-hint">
+                        </p>
+                        <p id="item-specs-hint" class="form__hint">Стислий перелік основних параметрів через кому (від 10 до 250 символів).</p>
+                    </div>
 
-                    <p class="form__row">
-                        <label class="form__label" for="item-description">Опис</label>
-                        <textarea id="item-description" class="form__control" name="description" rows="4" cols="45" required minlength="15" maxlength="500" aria-describedby="item-description-hint"></textarea>
-                    </p>
-                    <p id="item-description-hint" class="form__hint">Короткий опис пристрою для картки каталогу (від 15 до 500 символів).</p>
+                    <div class="form__field form__field--full">
+                        <p class="form__row">
+                            <label class="form__label" for="item-description">Опис</label>
+                            <textarea id="item-description" class="form__control" name="description" rows="4" cols="45" required minlength="15" maxlength="500" aria-describedby="item-description-hint"></textarea>
+                        </p>
+                        <p id="item-description-hint" class="form__hint">Короткий опис пристрою для картки каталогу (від 15 до 500 символів).</p>
+                    </div>
 
-                    <p class="form__row">
-                        <label class="form__choice">
-                            <input id="item-in-stock" class="form__checkbox" name="inStock" type="checkbox" value="true">
-                            Є в наявності
-                        </label>
-                    </p>
+                    <div class="form__field form__field--full">
+                        <p class="form__row">
+                            <label class="form__choice">
+                                <input id="item-in-stock" class="form__checkbox" name="inStock" type="checkbox" value="true">
+                                Є в наявності
+                            </label>
+                        </p>
+                    </div>
                 </fieldset>
 
                 <p class="form__actions">
