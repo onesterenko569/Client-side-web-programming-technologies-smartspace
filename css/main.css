@@ -432,6 +432,25 @@
         margin-block: 0;
     }
 
+    /* внутрішня сітка динамічного вмісту сторінки деталей */
+    .details-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+        gap: var(--space-l);
+        align-items: start;
+    }
+
+    .details-layout > :not(.product-overview) {
+        grid-column: 1 / -1;
+        min-inline-size: 0;
+    }
+
+    .details-layout > .page-title,
+    .details-layout > .page-toc,
+    .details-layout > .content-section {
+        margin-block: 0;
+    }
+
     .page-title {
         margin-block-start: 0;
         margin-block-end: var(--space-m);
