@@ -49,6 +49,8 @@
         --color-focus: #1d4ed8;
         --color-error: #b91c1c;
         --color-error-bg: #fef2f2;
+        --color-highlight-bg: #fef08a;
+        --color-highlight-text: #111827;
 
         /* кольори: рамки */
         --color-border: #cfd6df;
@@ -109,6 +111,8 @@
             --color-focus: #93c5fd;
             --color-error: #f87171;
             --color-error-bg: #2b1619;
+            --color-highlight-bg: #facc15;
+            --color-highlight-text: #0f172a;
 
             --color-border: #334155;
             --color-border-input: #8b9bb0;
@@ -771,6 +775,10 @@
 
     .catalog__empty {
         grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-m);
         margin-block-start: 0;
         padding: var(--space-xl) var(--space-l);
         text-align: center;
@@ -779,6 +787,10 @@
         border-radius: var(--radius-m);
         color: var(--color-text-muted);
         font-weight: 600;
+    }
+
+    .catalog__empty-text {
+        margin-block-end: 0;
     }
 
     .catalog__item {
@@ -841,6 +853,14 @@
     .card__link:hover {
         color: var(--color-accent);
         text-decoration: underline;
+    }
+
+    /* контрастне виділення знайденого фрагмента в назві картки */
+    .card__highlight {
+        background-color: var(--color-highlight-bg);
+        color: var(--color-highlight-text);
+        padding-inline: 0.15em;
+        border-radius: 3px;
     }
 
     /* квадратне фото 1/1 на світлому тлі (варіант 9) */

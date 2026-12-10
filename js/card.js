@@ -5,9 +5,10 @@ import {
     formatDate,
     formatPrice,
 } from './format.js';
+import { createHighlightedText } from './highlight.js';
 
 // створення елемента картки каталогу за шаблоном без використання innerhtml
-export function createCard(item, template) {
+export function createCard(item, template, query = '') {
     const fragment = template.content.cloneNode(true);
     const card = requireElement('.card', fragment);
     const titleLink = requireElement('.card__link', card);
@@ -29,7 +30,7 @@ export function createCard(item, template) {
     card.dataset.inStock = String(item.inStock);
 
     titleLink.href = detailsUrl;
-    titleLink.textContent = item.title;
+    titleLink.replaceChildren(...createHighlightedText(item.title, query));
 
     image.src = item.image;
     image.srcset = `${item.image} 400w, ${item.imageLarge} 800w`;

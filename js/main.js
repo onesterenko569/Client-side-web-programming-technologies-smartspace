@@ -36,7 +36,13 @@ applyStateToForm(filtersForm, state);
 function updatePage() {
     const filteredItems = applyFilters(ITEMS, state);
 
-    renderCatalog(filteredItems, catalogList, cardTemplate);
+    renderCatalog(filteredItems, catalogList, cardTemplate, {
+        query: state.query,
+        category: state.category,
+        totalCount: ITEMS.length,
+        onReset: () => filtersForm.reset(),
+    });
+
     renderStats(
         calculateStats(filteredItems),
         countByCategory(filteredItems),
