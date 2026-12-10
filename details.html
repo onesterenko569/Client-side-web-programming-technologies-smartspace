@@ -56,71 +56,77 @@
             <h2 id="review-title">Відгук</h2>
             <p id="review-intro" class="u-measure u-muted">Поділіться враженнями про пристрій або залиште контакти для консультації.</p>
 
+            <div id="review-errors" class="error-summary" tabindex="-1" hidden></div>
+            <p id="review-status" class="form__status" aria-live="polite"></p>
+
             <form id="review-form" class="form" action="details.html" method="get">
                 <input id="review-item-id" type="hidden" name="id" value="">
 
                 <div class="form__field">
                     <p class="form__row">
                         <label class="form__label" for="review-name">Ім'я</label>
-                        <input id="review-name" class="form__control" name="authorName" type="text" autocomplete="name" required minlength="2" maxlength="80">
+                        <input id="review-name" class="form__control" name="authorName" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="review-name-hint review-name-error">
                     </p>
+                    <p id="review-name-hint" class="form__hint">Вкажіть ваше ім'я (від 2 до 80 символів).</p>
+                    <p id="review-name-error" class="form__error"></p>
                 </div>
 
                 <div class="form__field">
                     <p class="form__row">
                         <label class="form__label" for="review-email">Електронна пошта</label>
-                        <input id="review-email" class="form__control" name="email" type="email" autocomplete="email" required>
+                        <input id="review-email" class="form__control" name="email" type="email" autocomplete="email" required aria-describedby="review-email-hint review-email-error">
                     </p>
+                    <p id="review-email-hint" class="form__hint">Адреса у форматі name@example.com для відповіді.</p>
+                    <p id="review-email-error" class="form__error"></p>
                 </div>
 
                 <div class="form__field">
                     <p class="form__row">
                         <label class="form__label" for="review-phone">Телефон для консультації</label>
-                        <input id="review-phone" class="form__control" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" aria-describedby="review-phone-hint">
+                        <input id="review-phone" class="form__control" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" data-pattern-message="Введіть номер у форматі +380XXXXXXXXX (наприклад, +380501234567)" aria-describedby="review-phone-hint review-phone-error">
                     </p>
-                    <p id="review-phone-hint" class="form__hint">Необов'язково. Залиште номер, якщо бажаєте отримати дзвінок консультанта. Формат: +380 і 9 цифр, наприклад +380501234567.</p>
+                    <p id="review-phone-hint" class="form__hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501234567.</p>
+                    <p id="review-phone-error" class="form__error"></p>
                 </div>
 
                 <div class="form__field">
                     <p class="form__row">
                         <label class="form__label" for="review-call-time">Зручний час дзвінка</label>
-                        <input id="review-call-time" class="form__control" name="callTime" type="text" list="call-time-options" maxlength="50" aria-describedby="review-call-time-hint">
-                        <datalist id="call-time-options">
-                            <option value="Будні, 09:00–12:00"></option>
-                            <option value="Будні, 12:00–15:00"></option>
-                            <option value="Будні, 15:00–18:00"></option>
-                            <option value="Вихідні, 10:00–14:00"></option>
-                        </datalist>
+                        <input id="review-call-time" class="form__control" name="callTime" type="time" min="09:00" max="18:00" aria-describedby="review-call-time-hint review-call-time-error">
                     </p>
-                    <p id="review-call-time-hint" class="form__hint">Необов'язково. Оберіть інтервал зі списку або введіть власний зручний час для консультації.</p>
+                    <p id="review-call-time-hint" class="form__hint">Необов'язково. Робочі години для дзвінка консультанта: з 09:00 до 18:00 (потрібен номер телефону).</p>
+                    <p id="review-call-time-error" class="form__error"></p>
                 </div>
 
-                <fieldset class="form__fieldset">
+                <fieldset id="review-rating-group" class="form__fieldset" aria-describedby="review-rating-error">
                     <legend class="form__legend">Оцінка</legend>
                     <div class="form__options">
-                        <p class="form__option"><label class="form__choice"><input class="form__radio" type="radio" name="rating" value="1" required> 1</label></p>
-                        <p class="form__option"><label class="form__choice"><input class="form__radio" type="radio" name="rating" value="2"> 2</label></p>
-                        <p class="form__option"><label class="form__choice"><input class="form__radio" type="radio" name="rating" value="3"> 3</label></p>
-                        <p class="form__option"><label class="form__choice"><input class="form__radio" type="radio" name="rating" value="4"> 4</label></p>
-                        <p class="form__option"><label class="form__choice"><input class="form__radio" type="radio" name="rating" value="5"> 5</label></p>
+                        <p class="form__option"><label class="form__choice"><input id="review-rating-1" class="form__radio" type="radio" name="rating" value="1" required> 1</label></p>
+                        <p class="form__option"><label class="form__choice"><input id="review-rating-2" class="form__radio" type="radio" name="rating" value="2"> 2</label></p>
+                        <p class="form__option"><label class="form__choice"><input id="review-rating-3" class="form__radio" type="radio" name="rating" value="3"> 3</label></p>
+                        <p class="form__option"><label class="form__choice"><input id="review-rating-4" class="form__radio" type="radio" name="rating" value="4"> 4</label></p>
+                        <p class="form__option"><label class="form__choice"><input id="review-rating-5" class="form__radio" type="radio" name="rating" value="5"> 5</label></p>
                     </div>
+                    <p id="review-rating-error" class="form__error"></p>
                 </fieldset>
 
                 <div class="form__field form__field--full">
                     <p class="form__row">
                         <label class="form__label" for="review-comment">Коментар або запитання</label>
-                        <textarea id="review-comment" class="form__control" name="comment" rows="4" cols="45" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+                        <textarea id="review-comment" class="form__control" name="comment" rows="4" cols="45" required minlength="10" maxlength="500" aria-describedby="review-comment-hint review-comment-error"></textarea>
                     </p>
-                    <p id="review-comment-hint" class="form__hint">Необов'язково. Якщо залишаєте коментар, напишіть від 10 до 500 символів.</p>
+                    <p id="review-comment-hint" class="form__hint">Напишіть враження або запитання (від 10 до 500 символів без урахування пробілів на краях).</p>
+                    <p id="review-comment-error" class="form__error"></p>
                 </div>
 
                 <div class="form__field form__field--full">
                     <p class="form__row">
                         <label class="form__choice">
-                            <input id="review-consent" class="form__checkbox" name="consent" type="checkbox" value="yes" required>
+                            <input id="review-consent" class="form__checkbox" name="consent" type="checkbox" value="yes" required data-required-message="Підтвердіть згоду з правилами публікації відгуку" aria-describedby="review-consent-error">
                             Погоджуюся з правилами публікації відгуку
                         </label>
                     </p>
+                    <p id="review-consent-error" class="form__error"></p>
                 </div>
 
                 <p class="form__actions">
@@ -148,5 +154,6 @@
     </footer>
 
     <script type="module" src="js/details-page.js"></script>
+    <script type="module" src="js/feedback.js"></script>
 </body>
 </html>

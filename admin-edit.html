@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Редагування: Смартфон Apple iPhone 18 Pro 1TB – SmartSpace</title>
+    <title>Редагування пристрою – SmartSpace</title>
     <meta name="description" content="Форма редагування позиції каталогу SmartSpace (навчальна імітація).">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="css/main.css">
@@ -39,112 +39,185 @@
         <nav aria-label="Хлібні крихти" class="breadcrumbs">
             <ol class="breadcrumbs__list">
                 <li class="breadcrumbs__item"><a href="admin.html">Адміністрування</a></li>
-                <li class="breadcrumbs__item" aria-current="page">Редагування: Смартфон Apple iPhone 18 Pro 1TB</li>
+                <li id="breadcrumb-current" class="breadcrumbs__item" aria-current="page">Редагування пристрою</li>
             </ol>
         </nav>
 
-        <h1 class="page-title">Редагування: Смартфон Apple iPhone 18 Pro 1TB</h1>
-        <p class="u-measure u-muted">Поля заповнено поточними значеннями товару. Кнопка «Скасувати зміни» повертає форму до цих початкових даних.</p>
+        <div id="edit-not-found" hidden></div>
 
-        <form id="item-form" class="form" action="admin-edit.html" method="get">
-            <input type="hidden" name="id" value="1">
+        <div id="edit-content">
+            <h1 id="edit-title" class="page-title">Редагування пристрою</h1>
+            <p class="u-measure u-muted">Поля заповнюються поточними даними обраного товару. Кнопка «Скасувати зміни» повертає форму до початкових значень позиції.</p>
 
-            <fieldset class="form__fieldset">
-                <legend class="form__legend">Основні дані</legend>
+            <div id="form-errors" class="error-summary" tabindex="-1" hidden></div>
 
-                <div class="form__field">
-                    <p class="form__row">
-                        <label class="form__label" for="item-title">Назва пристрою</label>
-                        <input id="item-title" class="form__control" name="title" type="text" value="Смартфон Apple iPhone 18 Pro 1TB" required minlength="3" maxlength="100" aria-describedby="item-title-hint">
-                    </p>
-                    <p id="item-title-hint" class="form__hint">Повна назва пристрою від 3 до 100 символів.</p>
+            <form id="item-form" class="form" action="admin-edit.html" method="get">
+                <input id="item-id" type="hidden" name="id" value="">
+
+                <fieldset class="form__fieldset">
+                    <legend class="form__legend">Основні дані</legend>
+
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-title">Назва пристрою</label>
+                            <input id="item-title" class="form__control" name="title" type="text" required minlength="3" maxlength="100" aria-describedby="item-title-hint item-title-error">
+                        </p>
+                        <p id="item-title-hint" class="form__hint">Унікальна назва пристрою від 3 до 100 символів.</p>
+                        <p id="item-title-error" class="form__error"></p>
+                    </div>
+
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-brand">Торгова марка</label>
+                            <input id="item-brand" class="form__control" name="brand" type="text" required minlength="2" maxlength="40" aria-describedby="item-brand-hint item-brand-error">
+                        </p>
+                        <p id="item-brand-hint" class="form__hint">Назва виробника від 2 до 40 символів, наприклад Apple або Sony.</p>
+                        <p id="item-brand-error" class="form__error"></p>
+                    </div>
+
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-model">Код моделі (артикул)</label>
+                            <input id="item-model" class="form__control" name="model" type="text" required pattern="[A-Z]{2,3}-[A-Z0-9]{3,6}" data-pattern-message="Код моделі має складатися з 2–3 великих латинських літер, дефіса і 3–6 латинських літер або цифр (наприклад, AP-18PRO)" aria-describedby="item-model-hint item-model-error">
+                        </p>
+                        <p id="item-model-hint" class="form__hint">Формат: 2–3 великі латинські літери, дефіс і 3–6 латинських літер або цифр, наприклад AP-18PRO або LN-516AR.</p>
+                        <p id="item-model-error" class="form__error"></p>
+                    </div>
+
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-category">Категорія</label>
+                            <select id="item-category" class="form__control" name="category" required aria-describedby="item-category-error">
+                                <option value="">Оберіть категорію</option>
+                                <option value="smartphone">Смартфони</option>
+                                <option value="laptop">Ноутбуки</option>
+                                <option value="audio">Навушники</option>
+                                <option value="watch">Годинники</option>
+                                <option value="tablet">Планшети</option>
+                                <option value="ereader">Електронні книги</option>
+                                <option value="camera">Камери</option>
+                            </select>
+                        </p>
+                        <p id="item-category-error" class="form__error"></p>
+                    </div>
+
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-price">Ціна, ₴</label>
+                            <input id="item-price" class="form__control" name="price" type="number" required min="1" max="500000" step="0.01" inputmode="decimal" aria-describedby="item-price-hint item-price-error">
+                        </p>
+                        <p id="item-price-hint" class="form__hint">Число від 1 до 500 000 ₴, допускається до двох знаків після коми.</p>
+                        <p id="item-price-error" class="form__error"></p>
+                    </div>
+
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-discount-price">Акційна ціна, ₴</label>
+                            <input id="item-discount-price" class="form__control" name="discountPrice" type="number" min="1" max="500000" step="0.01" inputmode="decimal" aria-describedby="item-discount-price-hint item-discount-price-error">
+                        </p>
+                        <p id="item-discount-price-hint" class="form__hint">Необов'язково. Якщо вказано, має бути меншою за базову ціну.</p>
+                        <p id="item-discount-price-error" class="form__error"></p>
+                    </div>
+
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-release-date">Дата випуску</label>
+                            <input id="item-release-date" class="form__control" name="releaseDate" type="date" required min="2020-01-01" max="2027-12-31" aria-describedby="item-release-date-hint item-release-date-error">
+                        </p>
+                        <p id="item-release-date-hint" class="form__hint">Дата виходу моделі не пізніше сьогоднішнього дня (від 2020-01-01).</p>
+                        <p id="item-release-date-error" class="form__error"></p>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form__fieldset">
+                    <legend class="form__legend">Опис, характеристики та наявність</legend>
+
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-image">Нове зображення пристрою</label>
+                            <input id="item-image" class="form__control" name="image" type="file" accept="image/jpeg,image/webp,image/png" aria-describedby="item-image-hint item-image-error">
+                        </p>
+                        <p id="item-image-hint" class="form__hint">Оберіть файл JPEG, WebP або PNG лише якщо потрібно замінити зображення.</p>
+                        <p id="item-image-error" class="form__error"></p>
+                    </div>
+
+                    <div class="form__field">
+                        <p class="form__row">
+                            <label class="form__label" for="item-specs">Ключові характеристики</label>
+                            <input id="item-specs" class="form__control" name="specs" type="text" required minlength="10" maxlength="250" aria-describedby="item-specs-hint item-specs-error">
+                        </p>
+                        <p id="item-specs-hint" class="form__hint">Стислий перелік основних параметрів через кому (від 10 до 250 символів).</p>
+                        <p id="item-specs-error" class="form__error"></p>
+                    </div>
+
+                    <div class="form__field form__field--full">
+                        <p class="form__row">
+                            <label class="form__label" for="item-description">Опис</label>
+                            <textarea id="item-description" class="form__control" name="description" rows="4" cols="45" required minlength="15" maxlength="500" aria-describedby="item-description-hint item-description-error"></textarea>
+                        </p>
+                        <p id="item-description-hint" class="form__hint">Короткий опис пристрою для картки каталогу (від 15 до 500 символів).</p>
+                        <p id="item-description-error" class="form__error"></p>
+                    </div>
+
+                    <div class="form__field form__field--full">
+                        <p class="form__row">
+                            <label class="form__choice">
+                                <input id="item-in-stock" class="form__checkbox" name="inStock" type="checkbox" value="true">
+                                Є в наявності
+                            </label>
+                        </p>
+                    </div>
+                </fieldset>
+
+                <p class="form__actions">
+                    <button type="submit" class="button button--primary">Зберегти зміни</button>
+                    <button type="reset" class="button button--secondary">Скасувати зміни</button>
+                </p>
+            </form>
+
+            <section id="item-preview" class="preview" aria-labelledby="item-preview-title" hidden>
+                <h2 id="item-preview-title" class="preview__title">Попередній перегляд оновленої позиції</h2>
+                <p id="item-preview-status" class="form__status" aria-live="polite"></p>
+                <div class="preview__grid">
+                    <div>
+                        <h3 class="preview__subtitle">Картка каталогу</h3>
+                        <ul id="preview-card" class="catalog__list preview__list"></ul>
+                    </div>
+                    <div>
+                        <h3 class="preview__subtitle">Об'єкт моделі (JSON)</h3>
+                        <pre id="preview-json" class="preview__json"></pre>
+                    </div>
                 </div>
+            </section>
 
-                <div class="form__field">
-                    <p class="form__row">
-                        <label class="form__label" for="item-model">Код моделі (артикул)</label>
-                        <input id="item-model" class="form__control" name="model" type="text" value="AP-18PRO" required pattern="[A-Z]{2,3}-[A-Z0-9]{3,6}" aria-describedby="item-model-hint">
-                    </p>
-                    <p id="item-model-hint" class="form__hint">Формат: 2–3 великі латинські літери, дефіс і 3–6 латинських літер або цифр, наприклад AP-18PRO або LN-516AR.</p>
-                </div>
+            <p><a href="admin.html">← Повернутися до адміністрування</a></p>
+        </div>
 
-                <div class="form__field">
-                    <p class="form__row">
-                        <label class="form__label" for="item-category">Категорія</label>
-                        <select id="item-category" class="form__control" name="category" required>
-                            <option value="">Оберіть категорію</option>
-                            <option value="smartphone" selected>Смартфони</option>
-                            <option value="laptop">Ноутбуки</option>
-                            <option value="audio">Навушники</option>
-                            <option value="watch">Годинники</option>
-                            <option value="tablet">Планшети</option>
-                            <option value="ereader">Електронні книги</option>
-                            <option value="camera">Камери</option>
-                        </select>
-                    </p>
-                </div>
-
-                <div class="form__field">
-                    <p class="form__row">
-                        <label class="form__label" for="item-price">Ціна, ₴</label>
-                        <input id="item-price" class="form__control" name="price" type="number" value="117999" required min="1" max="500000" step="0.01" inputmode="decimal" aria-describedby="item-price-hint">
-                    </p>
-                    <p id="item-price-hint" class="form__hint">Число від 1 до 500 000 ₴, допускається до двох знаків після коми.</p>
-                </div>
-
-                <div class="form__field">
-                    <p class="form__row">
-                        <label class="form__label" for="item-release-date">Дата випуску</label>
-                        <input id="item-release-date" class="form__control" name="releaseDate" type="date" value="2026-09-15" required min="2020-01-01" max="2027-12-31" aria-describedby="item-release-date-hint">
-                    </p>
-                    <p id="item-release-date-hint" class="form__hint">Дата виходу моделі в межах від 2020-01-01 до 2027-12-31.</p>
-                </div>
-            </fieldset>
-
-            <fieldset class="form__fieldset">
-                <legend class="form__legend">Опис, характеристики та наявність</legend>
-
-                <div class="form__field">
-                    <p class="form__row">
-                        <label class="form__label" for="item-image">Нове зображення пристрою</label>
-                        <input id="item-image" class="form__control" name="image" type="file" accept="image/jpeg,image/webp,image/png" aria-describedby="item-image-hint">
-                    </p>
-                    <p id="item-image-hint" class="form__hint">Поточний файл: images/iphone18_small.jpg. Оберіть файл JPEG, WebP або PNG лише якщо потрібно замінити зображення.</p>
-                </div>
-
-                <div class="form__field">
-                    <p class="form__row">
-                        <label class="form__label" for="item-specs">Ключові характеристики</label>
-                        <input id="item-specs" class="form__control" name="specs" type="text" value="чип A20 Pro, OLED-дисплей без вирізів, 12GB RAM, 1TB пам’яті." required minlength="10" maxlength="250" aria-describedby="item-specs-hint">
-                    </p>
-                    <p id="item-specs-hint" class="form__hint">Стислий перелік основних параметрів через кому (від 10 до 250 символів).</p>
-                </div>
-
-                <div class="form__field form__field--full">
-                    <p class="form__row">
-                        <label class="form__label" for="item-description">Опис</label>
-                        <textarea id="item-description" class="form__control" name="description" rows="4" cols="45" required minlength="15" maxlength="500" aria-describedby="item-description-hint">Найтехнологічніший флагман Apple із 2-нанометровим процесором A20 Pro, камерою Fusion на 48 Мп зі змінною діафрагмою та вдосконаленим охолодженням.</textarea>
-                    </p>
-                    <p id="item-description-hint" class="form__hint">Короткий опис пристрою для картки каталогу (від 15 до 500 символів).</p>
-                </div>
-
-                <div class="form__field form__field--full">
-                    <p class="form__row">
-                        <label class="form__choice">
-                            <input id="item-in-stock" class="form__checkbox" name="inStock" type="checkbox" value="true" checked>
-                            Є в наявності
-                        </label>
-                    </p>
-                </div>
-            </fieldset>
-
-            <p class="form__actions">
-                <button type="submit" class="button button--primary">Зберегти зміни</button>
-                <button type="reset" class="button button--secondary">Скасувати зміни</button>
-            </p>
-        </form>
-
-        <p><a href="admin.html">← Повернутися до адміністрування</a></p>
+        <template id="card-template">
+            <li class="catalog__item">
+                <article class="card">
+                    <h3 class="card__title"><a class="card__link" href="details.html"></a></h3>
+                    <img class="card__image" src="images/logo.jpg" alt="" width="400" height="400" loading="lazy">
+                    <p class="card__specs"><strong>Ключові характеристики:</strong> <span class="card__specs-text"></span></p>
+                    <p class="card__desc" hidden><strong>Опис:</strong> <span class="card__desc-text"></span></p>
+                    <div class="card__footer">
+                        <div class="card__meta">
+                            <p class="card__category"></p>
+                            <p class="card__status"></p>
+                        </div>
+                        <div class="card__bottom">
+                            <p class="card__price"><data class="card__price-value" value="0"></data></p>
+                            <p class="card__year"><time class="card__date" datetime="2026-01-01"></time></p>
+                        </div>
+                        <div class="card__actions">
+                            <button type="button" class="card__action-btn" data-action="favorite" aria-pressed="false">У вибране</button>
+                            <button type="button" class="card__action-btn" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+                            <a class="card__details-link" href="details.html">Детальніше</a>
+                        </div>
+                    </div>
+                </article>
+            </li>
+        </template>
     </main>
 
     <hr>
@@ -161,5 +234,6 @@
         <p class="site-footer__meta"><small>&copy; 2026 SmartSpace. Розроблено: студент Нестеренко Олександр.</small></p>
     </footer>
 
+    <script type="module" src="js/admin-edit-page.js"></script>
 </body>
 </html>

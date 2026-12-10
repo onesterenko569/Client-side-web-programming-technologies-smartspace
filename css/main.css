@@ -68,6 +68,7 @@
         --color-badge-watch: #334155;
         --color-badge-tablet: #0369a1;
         --color-badge-ereader: #3f6212;
+        --color-badge-camera: #9a3412;
 
         /* типографіка */
         --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -128,6 +129,7 @@
             --color-badge-watch: #cbd5e1;
             --color-badge-tablet: #7dd3fc;
             --color-badge-ereader: #bef264;
+            --color-badge-camera: #fdba74;
 
             --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
             --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.5);
@@ -959,6 +961,11 @@
         color: var(--color-badge-ereader);
     }
 
+    .card__category[data-category="camera"] {
+        border-color: var(--color-badge-camera);
+        color: var(--color-badge-camera);
+    }
+
     .card__price {
         margin-block: 0;
         font-size: 1rem;
@@ -1392,26 +1399,30 @@
         outline-offset: 2px;
     }
 
-    /* позначення некоректного поля: колір + потовщена рамка + значок на підказці */
-    .form__control:user-invalid {
+    /* позначення некоректного поля: колір + потовщена рамка + значок на підписі */
+    .form__control:user-invalid,
+    .form__control[aria-invalid="true"] {
         border-color: var(--color-error);
         border-width: 2px;
         border-inline-start-width: 6px;
         background-color: var(--color-error-bg);
     }
 
-    .form__row:has(.form__control:user-invalid) .form__label::after {
+    .form__row:has(.form__control:user-invalid) .form__label::after,
+    .form__row:has(.form__control[aria-invalid="true"]) .form__label::after {
         content: " ⚠";
         color: var(--color-error);
     }
 
-    .form__row:has(.form__control:user-invalid) + .form__hint {
-        color: var(--color-error);
-        font-weight: 600;
+    .form__fieldset[aria-invalid="true"] {
+        border-color: var(--color-error);
+        border-width: 2px;
+        background-color: var(--color-error-bg);
     }
 
-    .form__row:has(.form__control:user-invalid) + .form__hint::before {
-        content: "⚠ ";
+    .form__choice:has(.form__checkbox[aria-invalid="true"]) {
+        color: var(--color-error);
+        font-weight: 600;
     }
 
     .form__hint {
@@ -1419,6 +1430,113 @@
         margin-block-end: 0;
         font-size: 0.875rem;
         color: var(--color-text-muted);
+    }
+
+    .form__error {
+        margin-block-start: var(--space-xs);
+        margin-block-end: 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-error);
+    }
+
+    .form__error::before {
+        content: "⚠ ";
+    }
+
+    .form__error:empty {
+        display: none;
+    }
+
+    /* зведення помилок перед формою з переведенням фокуса */
+    .error-summary {
+        margin-block-end: var(--space-m);
+        padding: var(--space-m) var(--space-l);
+        background-color: var(--color-error-bg);
+        border: 2px solid var(--color-error);
+        border-inline-start-width: 6px;
+        border-radius: var(--radius-s);
+        color: var(--color-text);
+    }
+
+    .error-summary__title {
+        margin-block-start: 0;
+        margin-block-end: var(--space-s);
+        font-size: 1.05rem;
+        color: var(--color-error);
+    }
+
+    .error-summary__list {
+        margin-block-end: 0;
+        padding-inline-start: var(--space-l);
+    }
+
+    .error-summary__link {
+        color: var(--color-error);
+        font-weight: 600;
+    }
+
+    /* повідомлення про успішне надсилання в живій області */
+    .form__status {
+        margin-block-end: var(--space-m);
+        padding: var(--space-m) var(--space-l);
+        background-color: var(--color-status-ok-bg);
+        border: 1px solid var(--color-status-ok);
+        border-inline-start-width: 5px;
+        border-radius: var(--radius-s);
+        color: var(--color-status-ok);
+        font-weight: 600;
+    }
+
+    .form__status:empty {
+        display: none;
+    }
+
+    /* попередній перегляд створеної або відредагованої позиції (картка + json) */
+    .preview {
+        margin-block-start: var(--space-l);
+        padding: var(--space-l);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-m);
+        box-shadow: var(--shadow-card);
+    }
+
+    .preview__title {
+        margin-block-start: 0;
+        margin-block-end: var(--space-m);
+    }
+
+    .preview__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+        gap: var(--space-l);
+        align-items: start;
+    }
+
+    .preview__subtitle {
+        margin-block-start: 0;
+        margin-block-end: var(--space-s);
+        font-size: 1rem;
+        color: var(--color-text-muted);
+    }
+
+    .preview__list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .preview__json {
+        margin: 0;
+        padding: var(--space-m);
+        background-color: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-s);
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        line-height: 1.5;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
     }
 
     .form__options {
