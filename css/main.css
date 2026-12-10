@@ -583,7 +583,8 @@
         font-weight: 600;
     }
 
-    .filters__submit {
+    .filters__submit,
+    .filters__reset {
         flex: none;
     }
 
@@ -659,6 +660,85 @@
     .chip:has(.chip__input:focus-visible) {
         outline: 3px solid var(--color-focus);
         outline-offset: 2px;
+    }
+
+    /* панель статистики відібраних позицій */
+    .stats {
+        margin-block-start: var(--space-l);
+        padding: var(--space-l);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-m);
+        box-shadow: var(--shadow-card);
+    }
+
+    .stats__title {
+        margin-block-start: 0;
+        margin-block-end: var(--space-m);
+        font-size: 1.2rem;
+    }
+
+    .stats__list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+        gap: var(--space-m);
+        margin: 0;
+    }
+
+    .stats__item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        padding: var(--space-s) var(--space-m);
+        background-color: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-s);
+        min-inline-size: 0;
+    }
+
+    .stats__label {
+        font-size: 0.85rem;
+        color: var(--color-text-muted);
+    }
+
+    .stats__value {
+        margin-inline-start: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--color-text);
+        overflow-wrap: anywhere;
+    }
+
+    .stats__value--num {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* заголовок секції каталогу та жива область кількості результатів */
+    .catalog__header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--space-s) var(--space-m);
+        margin-block-start: var(--space-l);
+        margin-block-end: var(--space-s);
+    }
+
+    .catalog__title {
+        margin-block: 0;
+    }
+
+    .catalog__count {
+        margin-block: 0;
+        padding-block: var(--space-xs);
+        padding-inline: var(--space-m);
+        border-radius: var(--radius-pill);
+        background-color: var(--color-surface-alt);
+        border: 1px solid var(--color-border);
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--color-text-muted);
     }
 
     /* сітка каталогу та дворівнева підсітка карток (css grid + subgrid) */

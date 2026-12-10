@@ -48,23 +48,25 @@
         <section id="filters" class="filters" aria-labelledby="filters-title">
             <h2 id="filters-title" class="filters__title">Фільтри</h2>
 
-            <form action="index.html" method="get" class="filters__form">
+            <form id="filters-form" action="index.html" method="get" class="filters__form">
                 <div class="filters__row">
                     <div class="filters__field filters__field--search">
                         <label class="filters__label" for="filter-search">Пошук у каталозі:</label>
-                        <input id="filter-search" class="form__control" type="search" name="q" placeholder="Назва або модель пристрою">
+                        <input id="filter-search" class="form__control" type="search" name="query" placeholder="Назва або ключові характеристики">
                     </div>
 
                     <div class="filters__field filters__field--sort">
                         <label class="filters__label" for="sort-select">Сортувати за:</label>
                         <select id="sort-select" class="form__control" name="sort">
-                            <option value="name">За назвою</option>
-                            <option value="price_asc">Від дешевих до дорогих</option>
-                            <option value="price_desc">Від дорогих до дешевих</option>
+                            <option value="title-asc">За назвою (А–Я)</option>
+                            <option value="price-asc">За ціною: спочатку дешевші</option>
+                            <option value="price-desc">За ціною: спочатку дорожчі</option>
+                            <option value="date-desc">За датою випуску: спочатку нові</option>
                         </select>
                     </div>
 
                     <button type="submit" class="button button--primary filters__submit">Застосувати</button>
+                    <button type="reset" class="button button--secondary filters__reset">Скинути</button>
                 </div>
 
                 <fieldset class="filters__group">
@@ -112,15 +114,29 @@
                                 <span class="chip__label">Електронні книги</span>
                             </label>
                         </li>
+                        <li class="chips__item">
+                            <label class="chip">
+                                <input class="chip__input" type="radio" name="category" value="camera">
+                                <span class="chip__label">Камери</span>
+                            </label>
+                        </li>
                     </ul>
                 </fieldset>
             </form>
         </section>
 
+        <section id="catalog-stats" class="stats" aria-labelledby="stats-title">
+            <h2 id="stats-title" class="stats__title">Статистика вибірки</h2>
+            <dl id="stats-list" class="stats__list"></dl>
+        </section>
+
         <hr>
 
         <section id="catalog-list" class="catalog" aria-labelledby="catalog-title">
-            <h2 id="catalog-title">Асортимент SmartSpace</h2>
+            <div class="catalog__header">
+                <h2 id="catalog-title" class="catalog__title">Асортимент SmartSpace</h2>
+                <p id="results-count" class="catalog__count" aria-live="polite"></p>
+            </div>
 
             <noscript>
                 <p class="catalog__empty">Для відображення каталогу пристроїв увімкніть JavaScript у браузері.</p>
