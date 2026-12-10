@@ -12,16 +12,29 @@ const dateFormatter = new Intl.DateTimeFormat('uk-UA', {
 const pluralRules = new Intl.PluralRules('uk-UA');
 
 // словник назв категорій для відображення в інтерфейсі
-const CATEGORY_LABELS = {
+export const CATEGORY_LABELS = {
     smartphone: 'Смартфон',
     laptop: 'Ноутбук',
     audio: 'Навушники',
     watch: 'Годинник',
     tablet: 'Планшет',
     ereader: 'Електронна книга',
+    camera: 'Камера',
 };
 
-// форми слова для лічильника вибраного (варіант 9)
+// назви категорій у множині для статистики та порожнього стану
+export const CATEGORY_GROUP_LABELS = {
+    all: 'Всі пристрої',
+    smartphone: 'Смартфони',
+    laptop: 'Ноутбуки',
+    audio: 'Навушники',
+    watch: 'Годинники',
+    tablet: 'Планшети',
+    ereader: 'Електронні книги',
+    camera: 'Камери',
+};
+
+// форми слова для лічильників (варіант 9)
 export const DEVICE_FORMS = {
     one: 'пристрій',
     few: 'пристрої',
@@ -29,7 +42,7 @@ export const DEVICE_FORMS = {
     other: 'пристрої',
 };
 
-// форматування ціни у гривнях
+// форматування ціни у гривнях (середнє значення також округлюється до 2 знаків)
 export function formatPrice(amount) {
     return priceFormatter.format(amount);
 }
@@ -49,10 +62,24 @@ export function formatFavoritesCount(count) {
     return `У вибраному ${count} ${pluralize(count, DEVICE_FORMS)}`;
 }
 
-// перетворення коду категорії на зрозумілу українську назву
+// формування повідомлення про кількість знайдених пристроїв у каталозі
+export function formatResultsCount(count) {
+    return `Знайдено ${count} ${pluralize(count, DEVICE_FORMS)}`;
+}
+
+// перетворення коду категорії на зрозумілу українську назву (однина — для бейджа картки)
 export function formatCategory(category) {
     if (Object.hasOwn(CATEGORY_LABELS, category)) {
         return CATEGORY_LABELS[category];
+    }
+
+    return category;
+}
+
+// перетворення коду категорії на назву групи (множина — для статистики й порожнього стану)
+export function formatCategoryGroup(category) {
+    if (Object.hasOwn(CATEGORY_GROUP_LABELS, category)) {
+        return CATEGORY_GROUP_LABELS[category];
     }
 
     return category;
