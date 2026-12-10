@@ -293,7 +293,7 @@ export function renderNotFound(container, requestedId) {
 export function applyItemMeta(item, elements, doc = document) {
     doc.title = buildPageTitle(item.title);
     elements.breadcrumbCurrent.textContent = item.title;
-    elements.reviewIntro.textContent = `Поділіться враженнями про ${item.title} або залиште контакти для консультації щодо пристрою. Форма надсилається методом GET, тож передані дані відображаються в адресному рядку.`;
+    elements.reviewIntro.textContent = `Поділіться враженнями про ${item.title} або залиште контакти для консультації щодо пристрою.`;
     elements.reviewItemId.value = item.id;
     elements.reviewSection.hidden = false;
     elements.backLink.hidden = false;
