@@ -35,7 +35,6 @@ export function createCard(item, template) {
     image.srcset = `${item.image} 400w, ${item.imageLarge} 800w`;
     image.sizes = '(max-width: 600px) 100vw, 25vw';
     image.alt = item.imageAlt;
-    image.title = item.title;
 
     specsText.textContent = item.specs;
 

@@ -48,13 +48,17 @@
             <p class="catalog__empty">Для перегляду характеристик пристрою увімкніть JavaScript у браузері.</p>
         </noscript>
 
-        <div id="details-content" class="details-layout"></div>
+        <div id="details-content" class="details-layout">
+            <h1 class="page-title">Деталі пристрою</h1>
+        </div>
 
         <section id="review" class="content-section" aria-labelledby="review-title" hidden>
             <h2 id="review-title">Відгук</h2>
             <p id="review-intro" class="u-measure u-muted">Поділіться враженнями про пристрій або залиште контакти для консультації.</p>
 
             <form id="review-form" class="form" action="details.html" method="get">
+                <input id="review-item-id" type="hidden" name="id" value="">
+
                 <div class="form__field">
                     <p class="form__row">
                         <label class="form__label" for="review-name">Ім'я</label>

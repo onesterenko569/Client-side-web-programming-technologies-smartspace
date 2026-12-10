@@ -64,3 +64,23 @@ export function buildDetailsUrl(id, baseUrl = 'http://localhost/') {
     url.searchParams.set('id', String(id));
     return `${url.pathname.split('/').pop()}${url.search}`;
 }
+
+// формування заголовка вкладки браузера у форматі проєкту
+export function buildPageTitle(title) {
+    return `${title} – SmartSpace`;
+}
+
+// чистий пошук пристрою в масиві за ідентифікатором
+export function findItemById(items, id) {
+    if (!id) {
+        return null;
+    }
+
+    const found = items.find((item) => item.id === String(id));
+
+    if (found === undefined) {
+        return null;
+    }
+
+    return found;
+}

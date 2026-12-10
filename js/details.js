@@ -1,23 +1,9 @@
 import {
+    buildPageTitle,
     formatCategory,
     formatDate,
     formatPrice,
 } from './format.js';
-
-// чиста функція пошуку пристрою в масиві за ідентифікатором
-export function findItemById(items, id) {
-    if (!id) {
-        return null;
-    }
-
-    const found = items.find((item) => item.id === String(id));
-
-    if (found === undefined) {
-        return null;
-    }
-
-    return found;
-}
 
 // створення одного рядка списку характеристик <dl>
 function createSpecRow(termText, valueContent) {
@@ -108,7 +94,6 @@ function createGallerySection(item) {
     img.srcset = `${item.image} 400w, ${item.imageLarge} 800w`;
     img.sizes = '(max-width: 600px) 100vw, 40vw';
     img.alt = item.imageAlt;
-    img.title = item.title;
     img.width = 400;
     img.height = 400;
 
@@ -116,7 +101,7 @@ function createGallerySection(item) {
 
     const caption = document.createElement('figcaption');
     caption.className = 'product-figure__caption';
-    caption.textContent = item.imageAlt;
+    caption.textContent = `${item.title} (${item.model})`;
 
     figure.append(picture, caption);
     section.append(heading, figure);
@@ -302,4 +287,23 @@ export function renderNotFound(container, requestedId) {
 
     section.append(title, message, backParagraph);
     container.replaceChildren(section);
+}
+
+// оновлення заголовка, хлібних крихт і стану форми для знайденої позиції
+export function applyItemMeta(item, elements, doc = document) {
+    doc.title = buildPageTitle(item.title);
+    elements.breadcrumbCurrent.textContent = item.title;
+    elements.reviewIntro.textContent = `Поділіться враженнями про ${item.title} або залиште контакти для консультації щодо пристрою. Форма надсилається методом GET, тож передані дані відображаються в адресному рядку.`;
+    elements.reviewItemId.value = item.id;
+    elements.reviewSection.hidden = false;
+    elements.backLink.hidden = false;
+}
+
+// оновлення заголовка, хлібних крихт і приховування форми для стану "не знайдено"
+export function applyNotFoundMeta(elements, doc = document) {
+    doc.title = buildPageTitle('Позицію не знайдено');
+    elements.breadcrumbCurrent.textContent = 'Позицію не знайдено';
+    elements.reviewItemId.value = '';
+    elements.reviewSection.hidden = true;
+    elements.backLink.hidden = true;
 }
