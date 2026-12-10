@@ -90,3 +90,48 @@ export function applyFilters(items, state) {
         state.category
     ).toSorted(getComparator(state.sort));
 }
+
+// обчислення статистики відібраних позицій за один прохід reduce
+export function calculateStats(items) {
+    const initial = {
+        count: 0,
+        total: 0,
+        min: Infinity,
+        max: -Infinity,
+        inStock: 0,
+    };
+
+    const acc = items.reduce((result, item) => ({
+        count: result.count + 1,
+        total: result.total + item.price,
+        min: Math.min(result.min, item.price),
+        max: Math.max(result.max, item.price),
+        inStock: result.inStock + (item.inStock ? 1 : 0),
+    }), initial);
+
+    if (acc.count === 0) {
+        return {
+            count: 0,
+            average: null,
+            min: null,
+            max: null,
+            inStock: 0,
+        };
+    }
+
+    return {
+        count: acc.count,
+        average: acc.total / acc.count,
+        min: acc.min,
+        max: acc.max,
+        inStock: acc.inStock,
+    };
+}
+
+// підрахунок кількості позицій у кожній категорії методом reduce
+export function countByCategory(items) {
+    return items.reduce((counts, item) => ({
+        ...counts,
+        [item.category]: (counts[item.category] ?? 0) + 1,
+    }), {});
+}
